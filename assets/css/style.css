@@ -1,0 +1,662 @@
+/* =========================================
+   ROOT VARIABLES
+========================================= */
+
+:root {
+    --primary: #e0f2f1;
+    --secondary: #80cbc4;
+    --text: #cdfaf6;
+    --accent: #263339;
+    --bg: #26a69a;
+    --defaultColor: #408d86;
+}
+
+/* =========================================
+   GENERAL
+========================================= */
+
+body {
+    overflow-x: hidden;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 12%, rgba(224, 242, 241, 0.42), transparent 22%),
+        linear-gradient(180deg, var(--bg) 0%, #1f7f68 100%);
+    color: var(--accent);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text);
+}
+
+p {
+    color: var(--text);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--accent);
+    border-radius: 50px;
+    padding: 0.9rem 1.7rem;
+    box-shadow: 0 18px 40px rgba(2, 9, 15, 0.12);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+button.btn-primary:hover,
+button.btn-primary:focus {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    color: var(--accent);
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px);
+    border: none;
+    box-shadow: 0 20px 50px rgba(2, 9, 15, 0.08);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--accent) !important;
+}
+
+.navbar .btn-secondary {
+    background: rgba(2, 9, 15, 0.08);
+    border: none;
+    color: var(--accent) !important;
+}
+
+.navbar .btn-secondary:hover {
+    background: rgba(2, 9, 15, 0.12);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    margin-left: 280px;
+    min-height: 100vh;
+    padding: 2.5rem 2rem 3rem;
+    transition:
+        margin 0.3s ease,
+        padding 0.3s ease;
+}
+
+.container-fluid {
+    max-width: 1200px;
+    padding: 0;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 280px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1f3a3e 0%, #0f2933 100%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1050;
+    padding: 1.2rem 0.9rem 1.5rem;
+    box-sizing: border-box;
+    transition: left 0.3s ease;
+    box-shadow: 8px 0 40px rgba(0, 0, 0, 0.24);
+}
+
+.sidebar h4 {
+    color: var(--primary);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1.2rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* =========================================
+   SIDEBAR LINKS
+========================================= */
+
+.sidebar .nav-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    margin-bottom: 0.7rem;
+    border-radius: 18px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+        background-color 0.16s ease,
+        color 0.16s ease,
+        box-shadow 0.16s ease;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: var(--primary);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar .nav-link.active {
+    background: linear-gradient(135deg, rgba(224, 242, 241, 0.18), rgba(128, 203, 196, 0.12));
+    color: var(--primary);
+    border: 1px solid rgba(224, 242, 241, 0.12);
+}
+
+.sidebar .nav-link.text-danger {
+    color: #ff6b6b;
+    font-weight: 700;
+}
+
+.sidebar .nav-link i {
+    margin-right: 12px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   SIDEBAR DIVIDER
+========================================= */
+
+.sidebar-divider {
+    height: 4px;
+    border: none;
+    background: #ffffff;
+    margin: 1rem 0;
+    width: calc(100% - 18px);
+    margin-left: 9px;
+    border-radius: 3px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================
+   SIDEBAR OVERLAY
+========================================= */
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    display: none;
+    z-index: 1040;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* =========================================
+   DASHBOARD HEADER
+========================================= */
+
+.dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.7rem 1.8rem;
+    margin-bottom: 1.5rem;
+    border-radius: 2rem;
+    background: #ffffff;
+    border: 1px solid rgba(2, 9, 15, 0.06);
+    box-shadow: 0 10px 30px rgba(2, 9, 15, 0.06);
+}
+
+.dashboard-header h2 {
+    color: var(--accent);
+    font-size: clamp(1.85rem, 2.3vw, 2.6rem);
+    margin-bottom: 0.35rem;
+}
+
+.dashboard-header p {
+    color: #2f3b3b;
+}
+
+/* =========================================
+   DASHBOARD CARDS
+========================================= */
+
+.dashboard-card {
+    border: none;
+    border-radius: 1.8rem;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 18px 45px rgba(2, 9, 15, 0.08);
+    min-height: 160px;
+}
+
+.dashboard-card .card-body {
+    padding: 1.75rem;
+}
+
+.dashboard-card .card-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+}
+
+.dashboard-card .card-text {
+    color: #4f606b;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.table-responsive {
+    margin-top: 1.4rem;
+    overflow: hidden;
+    border-radius: 1.8rem;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 18px 45px rgba(2, 9, 15, 0.08);
+}
+
+.table {
+    background-color: transparent;
+    color: #1f343f;
+}
+
+.table th,
+.table td {
+    padding: 1rem 1.15rem;
+    vertical-align: middle;
+}
+
+.table thead {
+    background: rgba(38, 51, 57, 0.95);
+}
+
+.table thead th {
+    color: var(--primary);
+    border-bottom: none;
+    font-weight: 700;
+}
+
+.table tbody td {
+    color: #263339;
+}
+
+.table tbody tr {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.94);
+}
+
+/* =========================================
+   BADGES
+========================================= */
+
+.badge.bg-success {
+    background-color: var(--secondary);
+    color: var(--accent);
+}
+
+.badge.bg-warning {
+    background-color: var(--primary);
+    color: var(--accent);
+}
+
+.badge.bg-danger {
+    background-color: #bc4747;
+    color: var(--primary);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+    .sidebar {
+        left: -280px;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 1.25rem 1rem 2rem;
+    }
+
+    .dashboard-header {
+        padding: 1.4rem;
+    }
+}
+
+/* =====================================================
+   GLOBAL LOADER
+===================================================== */
+
+.loader-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    transition: opacity 0.3s ease;
+}
+
+.loader-box {
+    text-align: center;
+    padding: 25px 30px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* hide state */
+.loader-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =====================================================
+   SKELETON LOADING TABLE
+===================================================== */
+
+.skeleton {
+    background: linear-gradient(90deg, #e2e8f0 25%, #f8fafc 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s infinite;
+    border-radius: 8px;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.skeleton-text {
+    height: 18px;
+    width: 90%;
+}
+
+.skeleton-badge {
+    height: 22px;
+    width: 60px;
+    border-radius: 20px;
+}
+
+/* =====================================================
+   MODERN NAVBAR (MATCHES SIDEBAR THEME)
+===================================================== */
+
+.modern-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+    padding: 0.8rem 1rem;
+}
+
+/* Brand */
+.navbar-brand-wrapper {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.navbar-brand-text {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+}
+
+.navbar-subtext {
+    font-size: 0.75rem;
+    color: #5c6b73;
+}
+
+/* Sidebar toggle */
+.btn-sidebar-toggle {
+    background: rgba(0, 0, 0, 0.06);
+    border: none;
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    transition: 0.2s ease;
+}
+
+.btn-sidebar-toggle:hover {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+/* Icon buttons */
+.btn-icon {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--accent);
+    transition: 0.2s;
+}
+
+.btn-icon:hover {
+    transform: scale(1.1);
+}
+
+/* User dropdown */
+.btn-user {
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    padding: 0.45rem 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+    border: none;
+}
+
+.btn-user:hover {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+/* Dropdown menu polish */
+.dropdown-menu {
+    border: none;
+    border-radius: 14px;
+    padding: 0.5rem;
+}
+
+.dropdown-item {
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+}
+
+.dropdown-item:hover {
+    background: rgba(38, 166, 154, 0.08);
+}
+
+.table {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.table th,
+.table td {
+    border: none !important;
+}
+
+.table tbody tr {
+    background: transparent;
+}
+
+/* =====================================================
+   ULTRA CLEAN TABLE (NO BORDERS)
+===================================================== */
+
+.table {
+    border: none !important;
+}
+
+.table th,
+.table td {
+    border: none !important;
+}
+
+.table thead {
+    border: none !important;
+}
+
+/* Remove outer table border wrapper if needed */
+.table-responsive {
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(2, 9, 15, 0.06); /* keep soft depth */
+}
+
+/* Optional: better row spacing instead of borders */
+.table tbody tr {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* Remove last row border */
+.table tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* =====================================================
+   FULL TABLE RESET (NO RADIUS, NO CARD STYLE)
+===================================================== */
+
+/* Remove all rounding */
+.table,
+.table-responsive,
+.table thead,
+.table tbody,
+.table tr,
+.table th,
+.table td {
+    border-radius: 0 !important;
+}
+
+/* Ensure classic table layout */
+.table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* Remove any spacing-based styling */
+.table tbody tr {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Keep header clean */
+.table thead {
+    background: rgba(38, 51, 57, 0.95);
+}
+
+/* Ensure no container rounding */
+.table-responsive {
+    border-radius: 0 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+}
+
+.view-image-btn {
+    transition: all 0.2s ease;
+}
+
+.view-image-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.85;
+}
+
+/* =====================================================
+   STANDARD ADMIN TABLE RESET (GLOBAL)
+===================================================== */
+
+.table {
+    border: none !important;
+    margin: 0;
+    background: transparent;
+}
+
+.table thead {
+    background: transparent !important;
+}
+
+.table th {
+    border: none !important;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 14px 16px;
+    font-size: 0.95rem;
+}
+
+.table td {
+    border: none !important;
+    padding: 14px 16px;
+    color: #263339;
+    vertical-align: middle;
+}
+
+/* REMOVE ALL HOVER EFFECTS */
+.table tbody tr:hover {
+    background: transparent !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* REMOVE STRIPED EFFECT IF ANY */
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background: transparent !important;
+}
+
+#flashMessage {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+}
